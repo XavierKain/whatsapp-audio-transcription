@@ -16,7 +16,9 @@
       "bundleIdentifier": "com.audioreadr.mobile",
       "infoPlist": {
         "NSLocalNetworkUsageDescription": "AudioReadr needs local network access to connect to the backend server during development.",
-        "NSBonjourServices": ["_http._tcp"],
+        "NSBonjourServices": [
+          "_http._tcp"
+        ],
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": true,
           "NSAllowsLocalNetworking": true
@@ -33,6 +35,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "936a3f02-3b6f-4402-bdfd-5a3753194d7e"
+      }
     }
   }
 }

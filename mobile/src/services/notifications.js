@@ -31,7 +31,7 @@ export async function registerForPushNotifications() {
 
   try {
     const tokenData = await Notifications.getExpoPushTokenAsync({
-      projectId: 'voicescribe-dev', // placeholder for dev builds
+      projectId: '936a3f02-3b6f-4402-bdfd-5a3753194d7e',
     });
     const token = tokenData.data;
 
