@@ -130,4 +130,19 @@ router.post('/login', async (req, res) => {
   return res.json({ session: data.session, user: data.user });
 });
 
+// POST /auth/refresh
+router.post('/refresh', async (req, res) => {
+  const { refresh_token } = req.body;
+  if (!refresh_token) {
+    return res.status(400).json({ error: 'refresh_token is required' });
+  }
+
+  const { data, error } = await supabase.auth.refreshSession({ refresh_token });
+  if (error) {
+    return res.status(401).json({ error: error.message });
+  }
+
+  return res.json({ session: data.session, user: data.user });
+});
+
 module.exports = router;

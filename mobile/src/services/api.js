@@ -14,6 +14,33 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
+// Auto-refresh token on 401/500 auth errors
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config;
+    if ((error.response?.status === 401 || error.response?.status === 500) && !originalRequest._retry) {
+      originalRequest._retry = true;
+      const refreshToken = await AsyncStorage.getItem('refresh_token');
+      if (refreshToken) {
+        try {
+          const res = await axios.post(`${API_URL}/auth/refresh`, { refresh_token: refreshToken });
+          const session = res.data.session;
+          if (session?.access_token) {
+            await AsyncStorage.setItem('access_token', session.access_token);
+            await AsyncStorage.setItem('refresh_token', session.refresh_token);
+            originalRequest.headers.Authorization = `Bearer ${session.access_token}`;
+            return api(originalRequest);
+          }
+        } catch {
+          await AsyncStorage.multiRemove(['access_token', 'refresh_token']);
+        }
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 export const authApi = {
   signup: (email, password, referralCode) =>
     api.post('/auth/signup', { email, password, referralCode }),

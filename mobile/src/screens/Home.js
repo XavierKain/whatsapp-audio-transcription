@@ -31,6 +31,14 @@ export default function Home({ navigation }) {
 
   useEffect(() => { loadData(); }, [loadData]);
 
+  // Auto-refresh every 10 seconds for new transcriptions
+  useEffect(() => {
+    const interval = setInterval(() => {
+      loadData(1, false);
+    }, 10000);
+    return () => clearInterval(interval);
+  }, [loadData]);
+
   const onRefresh = async () => {
     setRefreshing(true);
     setPage(1);
@@ -47,7 +55,7 @@ export default function Home({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>VoiceScribe</Text>
+      <Text style={styles.header}>AudioReadr</Text>
 
       <FlatList
         data={transcriptions}
